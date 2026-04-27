@@ -15,52 +15,46 @@
             --teal-accent: #00c9b7;
         }
         
-        .tail-container * {
-            font-family: 'Inter', system_ui, sans-serif;
-        }
-        
-        .heading-font {
-            font-family: 'Space Grotesk', sans-serif;
-        }
+        .tail-container * { font-family: 'Inter', system_ui, sans-serif; }
+        .heading-font { font-family: 'Space Grotesk', sans-serif; }
         
         .brochure-page {
             max-width: 100%;
-            margin: 0 auto 60px auto;
+            margin: 0 auto 40px auto;
             box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
             border-radius: 12px;
             overflow: hidden;
             background: white;
             position: relative;
         }
-        
-        @media (min-width: 768px) {
-            .brochure-page {
-                max-width: 850px;
-            }
-        }
+        @media (min-width: 768px) { .brochure-page { max-width: 850px; } }
         
         .brochure-page::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
+            top: 0; left: 0; right: 0;
             height: 6px;
             background: linear-gradient(to right, #e30613, #00a3e0);
         }
         
-        .page-header {
-            border-bottom: 1px solid #e5e7eb;
+        /* Responsive Hero Headings - prevents truncation */
+        .hero-text {
+            font-size: 2.1rem;
+            line-height: 1.05;
         }
+        @media (min-width: 480px) { .hero-text { font-size: 2.4rem; } }
+        @media (min-width: 640px) { .hero-text { font-size: 2.75rem; } }
+        @media (min-width: 768px) { .hero-text { font-size: 3.5rem; } }
         
-        .hero-bg {
-            background: linear-gradient(135deg, #00a3e0 0%, #00c9b7 100%);
+        .header-label {
+            font-size: 10px;
+            line-height: 1.1;
         }
+        @media (min-width: 640px) { .header-label { font-size: 12px; } }
         
         .cta-button {
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        
         .cta-button:hover {
             transform: translateY(-2px);
             box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
@@ -69,7 +63,6 @@
         .section-header {
             position: relative;
         }
-        
         .section-header::after {
             content: '';
             position: absolute;
@@ -79,18 +72,6 @@
             height: 3px;
             background: #00c9b7;
             border-radius: 9999px;
-        }
-        
-        /* Mobile optimizations */
-        @media (max-width: 640px) {
-            .hero-text {
-                font-size: 2rem;
-                line-height: 1.1;
-            }
-            .brochure-page {
-                margin-bottom: 40px;
-                border-radius: 8px;
-            }
         }
         
         @media print {
@@ -104,7 +85,7 @@
         }
     </style>
 </head>
-<body class="tail-container bg-gray-100 py-8 md:py-12 px-4 sm:px-6">
+<body class="tail-container bg-gray-100 py-8 px-4 sm:px-6">
 
     <!-- PAGE 1 -->
     <div class="brochure-page" id="page1">
@@ -115,42 +96,20 @@
                     <span class="text-3xl sm:text-4xl">✦</span> gmart Automation
                 </div>
             </div>
-            <div class="text-[10px] sm:text-xs uppercase tracking-widest font-medium text-gray-500 text-right">ENTERPRISE AUTOMATION PLATFORM</div>
+            <div class="header-label uppercase tracking-widest font-medium text-gray-500 text-right">ENTERPRISE<br>AUTOMATION PLATFORM</div>
         </div>
 
-        <div class="hero-bg text-white px-5 sm:px-8 md:px-10 py-10 md:py-12 flex flex-col lg:flex-row gap-8 lg:items-center">
-            <div class="lg:w-1/2">
-                <h1 class="hero-text text-4xl md:text-5xl leading-none font-semibold heading-font mb-4">
-                    One AI-Powered Platform.<br>Every Workflow, System,<br>and Decision — Automated.
-                </h1>
-                <p class="text-lg md:text-xl opacity-90 mb-8">Connect WhatsApp, ERP, CRM &amp; more. Run your entire business from a single intelligent engine.</p>
-                <a href="#" onclick="alert('Demo booking form would open here in a real version!')" 
-                   class="cta-button inline-flex items-center bg-white text-[#00a3e0] font-semibold px-7 py-4 rounded-2xl text-base md:text-lg shadow-lg">
-                    Book a 15-Min Demo
-                    <i class="ml-3 fa-solid fa-arrow-right"></i>
-                </a>
-            </div>
-            <div class="lg:w-1/2">
-                <!-- Placeholder for dashboard screenshot -->
-                <div class="bg-white/10 backdrop-blur-xl rounded-3xl p-3 sm:p-4 shadow-2xl border border-white/30">
-                    <div class="bg-white rounded-2xl overflow-hidden text-black text-xs">
-                        <div class="flex justify-between bg-gray-100 px-4 py-3 text-gray-500">
-                            <div>GMart Dashboard • Live</div>
-                            <div class="flex gap-x-4">
-                                <div>80% Faster</div>
-                                <div class="text-teal-600">• • •</div>
-                            </div>
-                        </div>
-                        <div class="p-4 sm:p-6">
-                            <div class="h-40 sm:h-48 bg-gradient-to-br from-blue-50 to-teal-50 rounded-2xl flex items-center justify-center text-3xl sm:text-4xl font-light text-gray-300">📊 Workflow Live • AI Decisions Running</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="hero-bg bg-gradient-to-br from-[#00a3e0] to-[#00c9b7] text-white px-5 sm:px-8 md:px-10 py-8 md:py-12">
+            <h1 class="hero-text font-semibold heading-font mb-4">One AI-Powered Platform.<br>Every Workflow, System,<br>and Decision — Automated.</h1>
+            <p class="text-base sm:text-lg opacity-90 mb-8">Connect WhatsApp, ERP, CRM &amp; more. Run your entire business from a single intelligent engine.</p>
+            <a href="#" onclick="alert('Demo booking form would open here in a real version!')" 
+               class="cta-button inline-flex items-center bg-white text-[#00a3e0] font-semibold px-7 py-4 rounded-2xl text-base sm:text-lg shadow-lg">
+                Book a 15-Min Demo
+                <i class="ml-3 fa-solid fa-arrow-right"></i>
+            </a>
         </div>
 
         <div class="px-5 sm:px-8 md:px-10 py-8 md:py-10">
-            <!-- Five Pillars -->
             <h2 class="section-header text-2xl font-semibold text-gray-800 mb-6 md:mb-8">Five Pillars of Intelligent Automation</h2>
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 sm:gap-6">
                 <div class="text-center">
@@ -180,26 +139,13 @@
                 </div>
             </div>
 
-            <!-- Quick Comparison + Impact -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10 md:mt-14">
                 <div>
                     <h3 class="font-semibold text-lg mb-4">GMart vs Other Tools</h3>
                     <div class="space-y-4 text-sm">
-                        <div class="flex items-center gap-x-3">
-                            <span class="text-red-500">✕</span>
-                            <span class="flex-1">Limited automation &amp; fixed workflows</span>
-                            <span class="text-teal-500 font-semibold">✓ GMart</span>
-                        </div>
-                        <div class="flex items-center gap-x-3">
-                            <span class="text-red-500">✕</span>
-                            <span class="flex-1">External dependencies &amp; limited control</span>
-                            <span class="text-teal-500 font-semibold">✓ GMart</span>
-                        </div>
-                        <div class="flex items-center gap-x-3">
-                            <span class="text-red-500">✕</span>
-                            <span class="flex-1">No deep enterprise integration</span>
-                            <span class="text-teal-500 font-semibold">✓ GMart</span>
-                        </div>
+                        <div class="flex items-center gap-x-3"><span class="text-red-500">✕</span><span class="flex-1">Limited automation &amp; fixed workflows</span><span class="text-teal-500 font-semibold">✓ GMart</span></div>
+                        <div class="flex items-center gap-x-3"><span class="text-red-500">✕</span><span class="flex-1">External dependencies &amp; limited control</span><span class="text-teal-500 font-semibold">✓ GMart</span></div>
+                        <div class="flex items-center gap-x-3"><span class="text-red-500">✕</span><span class="flex-1">No deep enterprise integration</span><span class="text-teal-500 font-semibold">✓ GMart</span></div>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-4">
@@ -215,7 +161,6 @@
                 </div>
             </div>
         </div>
-
         <div class="text-center py-6 text-xs text-gray-400 border-t">Page 1 of 3 • GMart Automation Platform</div>
     </div>
 
@@ -228,15 +173,14 @@
                     <span class="text-3xl sm:text-4xl">✦</span> gmart Automation
                 </div>
             </div>
-            <div class="text-[10px] sm:text-xs uppercase tracking-widest font-medium text-gray-500 text-right">ENTERPRISE COMMUNICATION AUTOMATION</div>
+            <div class="header-label uppercase tracking-widest font-medium text-gray-500 text-right">ENTERPRISE<br>COMMUNICATION AUTOMATION</div>
         </div>
 
         <div class="px-5 sm:px-8 md:px-10 py-8 md:py-12 bg-gradient-to-br from-[#00a3e0] to-[#00c9b7] text-white">
-            <h1 class="text-4xl md:text-5xl leading-none font-semibold heading-font mb-3">Turn WhatsApp Into Your Most Powerful Business Channel</h1>
-            <p class="max-w-lg text-base md:text-lg opacity-90">Not just chat. Real automation. Connect conversations directly to workflows, teams, and enterprise systems.</p>
+            <h1 class="hero-text font-semibold heading-font mb-3">Turn WhatsApp Into Your Most Powerful Business Channel</h1>
+            <p class="max-w-lg text-base sm:text-lg opacity-90">Not just chat. Real automation. Connect conversations directly to workflows, teams, and enterprise systems.</p>
             
             <div class="mt-8 flex justify-center">
-                <!-- WhatsApp visual placeholder -->
                 <div class="bg-white text-black rounded-3xl shadow-2xl w-full max-w-[320px] overflow-hidden">
                     <div class="bg-[#25D366] text-white px-4 py-3 flex items-center gap-x-2 text-sm">
                         <i class="fa-brands fa-whatsapp text-xl"></i>
@@ -299,7 +243,6 @@
                 </div>
             </div>
         </div>
-
         <div class="text-center py-6 text-xs text-gray-400 border-t">Page 2 of 3 • WhatsApp Automation</div>
     </div>
 
@@ -312,7 +255,7 @@
                     <span class="text-3xl sm:text-4xl">✦</span> gmart Automation
                 </div>
             </div>
-            <div class="text-[10px] sm:text-xs uppercase tracking-widest font-medium text-gray-500 text-right">ENTERPRISE PLATFORM ENGINEERING</div>
+            <div class="header-label uppercase tracking-widest font-medium text-gray-500 text-right">ENTERPRISE<br>PLATFORM ENGINEERING</div>
         </div>
 
         <div class="px-5 sm:px-8 md:px-10 py-8 md:py-12">
@@ -347,50 +290,34 @@
                     </div>
                 </div>
                 
-                <!-- Testimonials -->
                 <div>
                     <h3 class="font-semibold mb-6">What Our Clients Say</h3>
                     <div class="space-y-8">
-                        <!-- Testimonial 1 -->
                         <div class="bg-white border-l-4 border-teal-400 pl-6">
                             <p class="italic text-gray-700">"GMart has revolutionized our record management. The transition was smooth, support outstanding. Efficiency improved significantly — we can now focus on strategy."</p>
                             <div class="mt-4 flex items-center gap-x-3">
                                 <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-xs font-bold">AJ</div>
-                                <div>
-                                    <div class="font-semibold">Anil Jain</div>
-                                    <div class="text-xs text-gray-500">CEO, Emprise CA • ⭐⭐⭐⭐⭐ (8/10)</div>
-                                </div>
+                                <div><div class="font-semibold">Anil Jain</div><div class="text-xs text-gray-500">CEO, Emprise CA • ⭐⭐⭐⭐⭐ (8/10)</div></div>
                             </div>
                         </div>
-                        
-                        <!-- Testimonial 2 -->
                         <div class="bg-white border-l-4 border-teal-400 pl-6">
                             <p class="italic text-gray-700">"Encriss became our tech partner, CTO, and much more. Lower costs, higher efficiency, helped us scale globally. Outstanding support."</p>
                             <div class="mt-4 flex items-center gap-x-3">
                                 <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-xs font-bold">BH</div>
-                                <div>
-                                    <div class="font-semibold">Bruce Hodges</div>
-                                    <div class="text-xs text-gray-500">CEO, My Parachute • ⭐⭐⭐⭐⭐ (9/10)</div>
-                                </div>
+                                <div><div class="font-semibold">Bruce Hodges</div><div class="text-xs text-gray-500">CEO, My Parachute • ⭐⭐⭐⭐⭐ (9/10)</div></div>
                             </div>
                         </div>
-                        
-                        <!-- Testimonial 3 -->
                         <div class="bg-white border-l-4 border-teal-400 pl-6">
                             <p class="italic text-gray-700">"Encriss delivered robust automation and scalability for our large data sets. Their expertise transformed how we operate."</p>
                             <div class="mt-4 flex items-center gap-x-3">
                                 <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-xs font-bold">RS</div>
-                                <div>
-                                    <div class="font-semibold">Rakesh Sejwal</div>
-                                    <div class="text-xs text-gray-500">CEO, Unusual Flow • ⭐⭐⭐⭐⭐ (8/10)</div>
-                                </div>
+                                <div><div class="font-semibold">Rakesh Sejwal</div><div class="text-xs text-gray-500">CEO, Unusual Flow • ⭐⭐⭐⭐⭐ (8/10)</div></div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Industries (compact) -->
             <div class="mt-12 md:mt-16">
                 <h3 class="text-center text-sm uppercase tracking-widest text-gray-400 mb-6">Industries We Power</h3>
                 <div class="flex flex-wrap justify-center gap-x-6 md:gap-x-8 gap-y-4 text-xs sm:text-sm text-gray-600">
@@ -406,7 +333,6 @@
             </div>
         </div>
 
-        <!-- Final CTA -->
         <div class="bg-gradient-to-r from-[#e30613] to-[#00a3e0] text-white px-5 sm:px-8 md:px-10 py-10 md:py-12 text-center">
             <h2 class="text-3xl md:text-4xl font-semibold heading-font mb-4">Ready to Run Your Business on Autopilot?</h2>
             <p class="text-base md:text-lg opacity-90 mb-8">Connect your systems. Automate WhatsApp. Transform operations.</p>
@@ -417,7 +343,6 @@
             </a>
             <div class="mt-6 text-xs md:text-sm opacity-75">📍 Gurugram, India • 11 years building enterprise automation</div>
         </div>
-
         <div class="text-center py-6 text-xs text-gray-400 border-t">Page 3 of 3 • Encriss Technologies</div>
     </div>
 
@@ -433,7 +358,7 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            console.log('%c✅ Fully Responsive GMart × Encriss 3-Page Brochure loaded!', 'color:#00c9b7; font-size:13px; font-weight:600');
+            console.log('%c✅ GMart × Encriss 3-Page Brochure — Fully Responsive & Fixed!', 'color:#00c9b7; font-size:13px; font-weight:600');
         });
     </script>
 </body>
